@@ -1,6 +1,7 @@
 #include "config.h"
 #include "sensors.h"
 #include "tinyml_model.h"
+#include "backend_client.h"
 
 // Calibration à compléter avec les mesures réelles
 const int DRY_SOIL_RAW = 3000;
@@ -17,13 +18,15 @@ void setup() {
     pinMode(RELAY_PIN, OUTPUT);
     digitalWrite(RELAY_PIN, PUMP_OFF);
 
+    // Initialize backend communication
+    initBackendClient();
     Serial.println();
     Serial.println("SMART IRRIGATION - TINYML");
     Serial.println("Systeme initialise !");
 }
 
 void loop() {
-
+    maintainBackendConnection();
     // 1. Lecture des capteurs
     int soilRaw = readSoilRaw();
     TempAndHumidity air = readAirData();
@@ -102,6 +105,33 @@ void loop() {
         digitalWrite(RELAY_PIN, PUMP_OFF);
 
         Serial.println("POMPE OFF");
+    }
+
+    // ========================================
+    // Send telemetry periodically
+    // ========================================
+
+    static unsigned long lastTelemetryTime = 0;
+
+    unsigned long currentTime = millis();
+
+    if (currentTime - lastTelemetryTime >= TELEMETRY_INTERVAL_MS) {
+
+      lastTelemetryTime = currentTime;
+
+      const char* predictionText =
+          (prediction == 1) ? "irrigate" : "no_irrigate";
+
+      const char* pumpStatusText =
+          (digitalRead(RELAY_PIN) == PUMP_ON) ? "on" : "off";
+
+      sendTelemetry(
+          soilMoisture,
+          air.temperature,
+          air.humidity,
+          predictionText,
+          pumpStatusText
+       );
     }
 
     Serial.println("Nouveau cycle dans 2.5 secondes");
