@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Irrigation Dashboard</title>
+
+    <link rel="stylesheet" href="/dashboard/style.css">
+
+     <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+     <!-- Our JavaScript -->
+    <script src="/dashboard/app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Smart Irrigation</h1>
+            <p>IoT Monitoring Dashboard</p>
+        </div>
+
+        <div id="connection-status" class="status">
+            Connecting...
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Device selection -->
+        <section class="device-section">
+            <label for="device-select">Select device</label>
+
+            <select id="device-select">
+                <option value="esp32-gr2-01">ESP32 - Group 01</option>
+                <option value="esp32-gr2-02">ESP32 - Group 02</option>
+            </select>
+        </section>
+
+        <!-- Sensor measurements -->
+        <section class="section">
+            <h2>Sensor Monitoring</h2>
+
+            <div class="sensor-grid">
+
+                <article class="card">
+                    <h3>Soil Moisture</h3>
+                    <p id="soil-moisture-value" class="metric">-- %</p>
+                </article>
+
+                <article class="card">
+                    <h3>Temperature</h3>
+                    <p id="temperature-value" class="metric">-- °C</p>
+                </article>
+
+                <article class="card">
+                    <h3>Air Humidity</h3>
+                    <p id="air-humidity-value" class="metric">-- %</p>
+                </article>
+
+                <article class="card">
+                    <h3>Last Measurement</h3>
+                    <p id="last-update">Waiting for data...</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Irrigation information -->
+        <section class="section">
+            <h2>Irrigation Status</h2>
+
+            <div class="status-grid">
+
+                <article class="card">
+                    <h3>Model Prediction</h3>
+                    <p id="prediction-value" class="metric">--</p>
+                </article>
+
+                <article class="card">
+                    <h3>Water Pump</h3>
+                    <p id="pump-status-value" class="metric">--</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="section">
+            <h2>Last 24 Hours</h2>
+
+            <div class="sensor-grid">
+
+                <article class="card">
+                    <h3>Measurements</h3>
+                    <p id="samples-value" class="metric">--</p>
+                </article>
+
+                <article class="card">
+                    <h3>Minimum Soil Moisture</h3>
+                    <p id="soil-min-value" class="metric">--</p>
+                </article>
+
+                <article class="card">
+                    <h3>Maximum Soil Moisture</h3>
+                    <p id="soil-max-value" class="metric">--</p>
+                </article>
+
+                <article class="card">
+                    <h3>Average Soil Moisture</h3>
+                    <p id="soil-avg-value" class="metric">--</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Soil Moisture Chart -->
+<section class="section">
+    <h2>Soil Moisture Trend</h2>
+
+    <div class="card chart-container">
+        <canvas id="soil-moisture-chart"></canvas>
+    </div>
+</section>
+
+        <!-- Measurement history -->
+        <section class="section">
+            <h2>Measurement History</h2>
+
+            <div class="card">
+                <p id="history-message">
+                    Waiting for measurements...
+                </p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Soil Moisture</th>
+                                <th>Temperature</th>
+                                <th>Air Humidity</th>
+                                <th>Prediction</th>
+                                <th>Pump</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="history-table">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Smart Irrigation System | IoT & TinyML</p>
+    </footer>
+
+</body>
+</html>

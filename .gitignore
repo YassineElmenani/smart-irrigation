@@ -25,3 +25,5 @@ backend/_check_service.py
 # Operating system files
 .DS_Store
 Thumbs.db
+
+esp32/irrigation_esp32/secrets.h

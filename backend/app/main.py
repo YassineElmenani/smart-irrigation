@@ -1,4 +1,6 @@
+
 from contextlib import asynccontextmanager
+from fastapi.responses import FileResponse
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -23,6 +25,13 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+# Display the frontend at the root URL
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(FRONTEND_DIR / "index.html")
+
 
 app.add_middleware(
     CORSMiddleware,
